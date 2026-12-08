@@ -129,3 +129,9 @@ while True:
     except Exception as e:
         print(type(e).__name__, flush=True)
         time.sleep(5)
+    post = update.get("channel_post")
+    if post:
+        if post.get("text", "").split("@")[0] == "/groupid":
+            channel_id = post["chat"]["id"]
+            print("CHANNEL ID:", channel_id, flush=True)
+        return
